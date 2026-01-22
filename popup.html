@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ScreenSafe Blur</title>
+  <link rel="stylesheet" href="popup.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo-area">
+        <span class="logo-icon">🛡️</span>
+        <h1>ScreenSafe Blur</h1>
+      </div>
+      <div class="status-indicator" id="statusIndicator">OFF</div>
+    </header>
+
+    <div class="main-toggle-card">
+      <div class="toggle-label">
+        <h2>Privacy Mode</h2>
+        <p>Instantly blur sensitive data</p>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="mainToggle">
+        <span class="slider round"></span>
+      </label>
+    </div>
+
+    <div class="divider"></div>
+
+    <section class="options-section">
+      <h3>Blur Options</h3>
+      
+      <div class="option-row">
+        <label for="blurEmail">
+          <span class="icon">📧</span> Emails
+        </label>
+        <input type="checkbox" id="blurEmail" class="option-checkbox" checked>
+      </div>
+
+      <div class="option-row">
+        <label for="blurPhone">
+          <span class="icon">📞</span> Phone Numbers
+        </label>
+        <input type="checkbox" id="blurPhone" class="option-checkbox" checked>
+      </div>
+
+      <div class="option-row">
+        <label for="blurNumbers">
+          <span class="icon">🔢</span> Numeric Data (IDs, CCs)
+        </label>
+        <input type="checkbox" id="blurNumbers" class="option-checkbox" checked>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <section class="keywords-section">
+      <h3>Custom Keywords</h3>
+      <div class="input-group">
+        <input type="text" id="keywordInput" placeholder="Add keyword (e.g. Project X)">
+        <button id="addKeywordBtn">Add</button>
+      </div>
+      <div id="keywordsList" class="keywords-list">
+        <!-- Keywords will be added here dynamically -->
+      </div>
+    </section>
+
+    <footer>
+      <p>🔒 100% Local Processing</p>
+    </footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

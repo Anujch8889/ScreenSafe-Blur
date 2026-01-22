@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScreenSafe Blur - Test Scenarios</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f0f2f5;
+            color: #333;
+        }
+
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #2c3e50;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        h2 {
+            color: #34495e;
+            margin-top: 30px;
+        }
+
+        .scenario-box {
+            background: #f8f9fa;
+            border-left: 4px solid #3b82f6;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        code {
+            background: #e2e8f0;
+            padding: 2px 5px;
+            border-radius: 4px;
+            font-family: monospace;
+        }
+
+        .keyword-test {
+            font-style: italic;
+            color: #d97706;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🛡️ ScreenSafe Blur - Verification Page</h1>
+        <p>Use this page to verify that the extension correctly blurs sensitive information. Make sure the extension is
+            <strong>ON</strong>.</p>
+
+        <!-- Scenario 1: Email Addresses -->
+        <h2>1. Email Address Detection</h2>
+        <div class="scenario-box">
+            <p><strong>Standard Email:</strong> Please contact support at <code>contact@company.com</code> for
+                assistance.</p>
+            <p><strong>Complex Email:</strong> You can also reach the dev team at
+                <code>jane.doe+dev@sub.domain.co.uk</code>.</p>
+            <p><strong>In Sentence:</strong> If you find a bug, email bug.report@screensafe.net immediately.</p>
+        </div>
+
+        <!-- Scenario 2: Phone Numbers -->
+        <h2>2. Phone Number Patterns</h2>
+        <div class="scenario-box">
+            <ul>
+                <li><strong>US Format:</strong> (415) 555-0123</li>
+                <li><strong>Hyphenated:</strong> 555-123-4567</li>
+                <li><strong>International:</strong> +1 202 555 0199</li>
+                <li><strong>Dot Separated:</strong> 123.456.7890</li>
+            </ul>
+        </div>
+
+        <!-- Scenario 3: Numeric Data (IDs, CCs) -->
+        <h2>3. Sensitive Numeric Data</h2>
+        <div class="scenario-box">
+            <p><strong>Account ID:</strong> User account #9876543210 is active.</p>
+            <p><strong>Order Number:</strong> Order reference: 1122334455</p>
+            <p><strong>Credit Card Style:</strong> 4532 1234 5678 9012 (Testing consecutive groups)</p>
+            <p><strong>Social Security Style:</strong> 123-45-6789 (Might need custom regex or check if standard numeric
+                catches it)</p>
+        </div>
+
+        <!-- Scenario 4: Custom Keywords -->
+        <h2>4. Custom Keyword Test</h2>
+        <div class="scenario-box">
+            <p>Add the following words to your "Custom Keywords" list in the popup to test:</p>
+            <ul>
+                <li>Keyword: <strong>"Project Alpha"</strong> -> The status of <span class="keyword-test">Project
+                        Alpha</span> is confidential.</li>
+                <li>Keyword: <strong>"Secret"</strong> -> This is a <span class="keyword-test">Secret</span> document.
+                </li>
+                <li>Keyword: <strong>"Budget"</strong> -> The <span class="keyword-test">Budget</span> for Q4 is
+                    approved.</li>
+            </ul>
+        </div>
+
+        <!-- Scenario 5: Dynamic Content -->
+        <h2>5. Dynamic Content (Mutation Observer)</h2>
+        <div class="scenario-box">
+            <p>Click the button below to inject new sensitive data dynamically.</p>
+            <button onclick="injectData()">Inject Sensitive Data</button>
+            <div id="dynamic-area" style="margin-top: 10px; color: #dc2626;"></div>
+        </div>
+    </div>
+
+    <script>
+        function injectData() {
+            const area = document.getElementById('dynamic-area');
+            area.innerHTML = `
+                <p>New Email: <strong>new.user@dynamic-mail.com</strong></p>
+                <p>New Phone: <strong>555-999-0000</strong></p>
+            `;
+        }
+    </script>
+</body>
+
+</html>
