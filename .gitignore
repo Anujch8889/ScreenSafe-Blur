@@ -11,5 +11,5 @@ node_modules/
 .env
 
 # Build Artifacts
-*.zip
+# *.zip
 *.crx
