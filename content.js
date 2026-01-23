@@ -5,6 +5,7 @@ let settings = {
     blurEmail: true,
     blurPhone: true,
     blurNumbers: true,
+    blurPassword: true,
     keywords: []
 };
 
@@ -16,7 +17,7 @@ const patterns = {
 };
 
 // Initialize
-chrome.storage.local.get(['enabled', 'blurEmail', 'blurPhone', 'blurNumbers', 'keywords'], (result) => {
+chrome.storage.local.get(['enabled', 'blurEmail', 'blurPhone', 'blurNumbers', 'blurPassword', 'keywords'], (result) => {
     settings = { ...settings, ...result };
     if (settings.enabled) {
         processPage();
@@ -102,6 +103,29 @@ function processPage() {
             blurNode(node);
         }
     });
+
+    if (settings.blurPassword) {
+        const passwordInputs = document.querySelectorAll('input[type="password"]');
+        passwordInputs.forEach(input => {
+            if (!input.dataset.ssbBlurred) {
+                input.classList.add('ssb-blur-wrapper'); // Re-use the class for consistency or custom logic
+                input.style.filter = 'blur(5px)';
+                input.style.transition = 'filter 0.2s';
+                input.dataset.ssbBlurred = 'true';
+
+                // Optional: Add hover/click to reveal for password inputs too?
+                // For now, let's keep it simple: blurred always unless disabled or explicitly clicked
+                input.addEventListener('click', (e) => {
+                    // temporarily unblur
+                    if (input.style.filter !== 'none') {
+                        input.style.filter = 'none';
+                    } else {
+                        input.style.filter = 'blur(5px)';
+                    }
+                });
+            }
+        });
+    }
 }
 
 function blurNode(textNode) {
@@ -134,9 +158,16 @@ function blurNode(textNode) {
 function removeBlur() {
     const wrappers = document.querySelectorAll('.ssb-blur-wrapper');
     wrappers.forEach(span => {
-        const textNode = document.createTextNode(span.textContent);
-        if (span.parentNode) {
-            span.parentNode.replaceChild(textNode, span);
+        // If it's a password input, just remove style
+        if (span.tagName === 'INPUT') {
+            span.style.filter = 'none';
+            span.classList.remove('ssb-blur-wrapper');
+            delete span.dataset.ssbBlurred;
+        } else {
+            const textNode = document.createTextNode(span.textContent);
+            if (span.parentNode) {
+                span.parentNode.replaceChild(textNode, span);
+            }
         }
     });
 }

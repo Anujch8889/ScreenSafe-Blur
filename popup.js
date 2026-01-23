@@ -4,16 +4,18 @@ document.addEventListener('DOMContentLoaded', () => {
     const blurEmail = document.getElementById('blurEmail');
     const blurPhone = document.getElementById('blurPhone');
     const blurNumbers = document.getElementById('blurNumbers');
+    const blurPassword = document.getElementById('blurPassword');
     const keywordInput = document.getElementById('keywordInput');
     const addKeywordBtn = document.getElementById('addKeywordBtn');
     const keywordsList = document.getElementById('keywordsList');
 
     // Load saved settings
-    chrome.storage.local.get(['enabled', 'blurEmail', 'blurPhone', 'blurNumbers', 'keywords'], (result) => {
+    chrome.storage.local.get(['enabled', 'blurEmail', 'blurPhone', 'blurNumbers', 'blurPassword', 'keywords'], (result) => {
         mainToggle.checked = result.enabled !== false; // Default to true
         blurEmail.checked = result.blurEmail !== false;
         blurPhone.checked = result.blurPhone !== false;
         blurNumbers.checked = result.blurNumbers !== false;
+        blurPassword.checked = result.blurPassword !== false;
 
         updateStatus(mainToggle.checked);
         renderKeywords(result.keywords || []);
@@ -25,7 +27,7 @@ document.addEventListener('DOMContentLoaded', () => {
         saveSettings();
     });
 
-    [blurEmail, blurPhone, blurNumbers].forEach(checkbox => {
+    [blurEmail, blurPhone, blurNumbers, blurPassword].forEach(checkbox => {
         checkbox.addEventListener('change', saveSettings);
     });
 
@@ -45,6 +47,7 @@ document.addEventListener('DOMContentLoaded', () => {
             blurEmail: blurEmail.checked,
             blurPhone: blurPhone.checked,
             blurNumbers: blurNumbers.checked,
+            blurPassword: blurPassword.checked,
             keywords: getKeywords()
         };
 

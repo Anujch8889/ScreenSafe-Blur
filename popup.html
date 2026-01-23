@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,6 +8,7 @@
   <link rel="stylesheet" href="popup.css">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
+
 <body>
   <div class="container">
     <header>
@@ -32,7 +34,7 @@
 
     <section class="options-section">
       <h3>Blur Options</h3>
-      
+
       <div class="option-row">
         <label for="blurEmail">
           <span class="icon">📧</span> Emails
@@ -52,6 +54,13 @@
           <span class="icon">🔢</span> Numeric Data (IDs, CCs)
         </label>
         <input type="checkbox" id="blurNumbers" class="option-checkbox" checked>
+      </div>
+
+      <div class="option-row">
+        <label for="blurPassword">
+          <span class="icon">🔑</span> Passwords
+        </label>
+        <input type="checkbox" id="blurPassword" class="option-checkbox" checked>
       </div>
     </section>
 
@@ -74,4 +83,5 @@
   </div>
   <script src="popup.js"></script>
 </body>
+
 </html>

@@ -59,7 +59,8 @@
     <div class="container">
         <h1>🛡️ ScreenSafe Blur - Verification Page</h1>
         <p>Use this page to verify that the extension correctly blurs sensitive information. Make sure the extension is
-            <strong>ON</strong>.</p>
+            <strong>ON</strong>.
+        </p>
 
         <!-- Scenario 1: Email Addresses -->
         <h2>1. Email Address Detection</h2>
@@ -67,7 +68,8 @@
             <p><strong>Standard Email:</strong> Please contact support at <code>contact@company.com</code> for
                 assistance.</p>
             <p><strong>Complex Email:</strong> You can also reach the dev team at
-                <code>jane.doe+dev@sub.domain.co.uk</code>.</p>
+                <code>jane.doe+dev@sub.domain.co.uk</code>.
+            </p>
             <p><strong>In Sentence:</strong> If you find a bug, email bug.report@screensafe.net immediately.</p>
         </div>
 
@@ -104,6 +106,13 @@
                 <li>Keyword: <strong>"Budget"</strong> -> The <span class="keyword-test">Budget</span> for Q4 is
                     approved.</li>
             </ul>
+        </div>
+
+        <!-- Scenario 6: Password Fields -->
+        <h2>6. Password Fields</h2>
+        <div class="scenario-box">
+            <p><strong>Password Input:</strong> <input type="password" value="Test@123" id="password-test"></p>
+            <p>The input above should be blurred if the "Passwords" option is enabled.</p>
         </div>
 
         <!-- Scenario 5: Dynamic Content -->

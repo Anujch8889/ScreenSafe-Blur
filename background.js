@@ -9,6 +9,7 @@ chrome.runtime.onInstalled.addListener(() => {
                 blurEmail: true,
                 blurPhone: true,
                 blurNumbers: true,
+                blurPassword: true,
                 keywords: []
             });
         }
